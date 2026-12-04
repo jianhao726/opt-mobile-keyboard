@@ -22,6 +22,7 @@
     <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h15a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-6 4V7a2 2 0 0 1 1-2Z"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
     <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5m5 5V6m5 10v-8"/></symbol>
   </svg>
   <header class="site-header">
     <div class="shell bar">
@@ -47,28 +48,39 @@
             <div class="segmented" role="group" aria-label="Typing mode">
               <button type="button" id="mode-solo" aria-pressed="true"><svg class="icon"><use href="#i-user"/></svg>Solo</button>
               <button type="button" id="mode-chat" aria-pressed="false"><svg class="icon"><use href="#i-chat"/></svg>Two-person chat</button>
+              <button type="button" id="mode-result" aria-pressed="false"><svg class="icon"><use href="#i-chart"/></svg>Result</button>
             </div>
           </div>
-          <div id="chat-controls">
-            <label hidden>Typing as <select id="speaker"><option>User A</option><option>User B</option></select></label>
-            <label hidden><input type="checkbox" id="auto-switch" checked>Auto-switch turns</label>
-            <button class="text-button" type="button" id="reset-chat">Reset chat</button>
-          </div>
-          <div class="draft-block">
-            <label class="field-label" for="draft">Your message</label>
-            <div class="draft-box">
-              <div class="draft-entry">
-                <textarea id="draft" rows="1" maxlength="2048" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" placeholder="Start typing here…" aria-describedby="preview-hint"></textarea>
-                <div id="draft-preview" aria-hidden="true" hidden><span id="preview-prefix"></span><span id="preview-tail"></span></div>
+          <div id="compose-body">
+            <div id="chat-controls">
+              <label hidden>Typing as <select id="speaker"><option>User A</option><option>User B</option></select></label>
+              <label hidden><input type="checkbox" id="auto-switch" checked>Auto-switch turns</label>
+              <button class="text-button" type="button" id="reset-chat">Reset chat</button>
+            </div>
+            <div class="draft-block">
+              <label class="field-label" for="draft">Your message</label>
+              <div class="draft-box">
+                <div class="draft-entry">
+                  <textarea id="draft" rows="1" maxlength="2048" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" placeholder="Start typing here…" aria-describedby="preview-hint"></textarea>
+                  <div id="draft-preview" aria-hidden="true" hidden><span id="preview-prefix"></span><span id="preview-tail"></span></div>
+                </div>
+                <button id="send" type="button" title="Send message" aria-label="Send message"><svg class="icon"><use href="#i-send"/></svg></button>
               </div>
-              <button id="send" type="button" title="Send message" aria-label="Send message"><svg class="icon"><use href="#i-send"/></svg></button>
+              <div class="send-line"><span id="send-status" role="status"></span></div>
+              <div class="preview-help"><small id="preview-hint" hidden>Press → or tap the first suggestion to accept.</small></div>
             </div>
-            <div class="send-line"><span id="send-status" role="status"></span></div>
-            <div class="preview-help"><small id="preview-hint" hidden>Press → or tap the first suggestion to accept.</small></div>
+            <div id="corrections" aria-label="Spelling corrections" aria-live="polite"></div>
+            <div class="predict-head"><span class="field-label"><svg class="icon"><use href="#i-spark"/></svg>Suggestions</span></div>
+            <div id="suggestions" aria-label="Word and punctuation suggestions"></div>
           </div>
-          <div id="corrections" aria-label="Spelling corrections" aria-live="polite"></div>
-          <div class="predict-head"><span class="field-label"><svg class="icon"><use href="#i-spark"/></svg>Suggestions</span></div>
-          <div id="suggestions" aria-label="Word and punctuation suggestions"></div>
+          <div id="view-result" class="result-view" hidden>
+            <figure class="result-card">
+              <img src="model_comparison_dashboard.png" alt="Model comparison dashboard" loading="lazy">
+            </figure>
+            <figure class="result-card">
+              <img src="solo_vs_2person_3models.png" alt="Solo vs two-person chat three-model comparison" loading="lazy">
+            </figure>
+          </div>
         </section>
         <section class="panel history-panel" id="view-history" aria-label="Sent messages">
           <div class="panel-head"><h2>Messages</h2><span id="history-count">0 messages</span></div>
