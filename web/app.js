@@ -93,7 +93,8 @@
         ["Train meetup", "I just arrived at the station, where are you?"]
       ]
     };
-    let mode = readSaved(storagePrefix + "mode") === "chat" ? "chat" : "solo";
+    const savedMode = readSaved(storagePrefix + "mode");
+    let mode = ["solo", "chat", "result"].includes(savedMode) ? savedMode : "solo";
     let version = 0, timer, busy = false, queued = false, preview = null;
     let browserWorker, rejectBrowserRequest, browserModelRequested = false, browserModelReady = false;
     const speaker = el("speaker");
@@ -240,7 +241,20 @@
       el("corrections").replaceChildren(...rows);
     }
     function renderMode() {
-      for (const name of ["solo","chat"]) el("mode-"+name).setAttribute("aria-pressed", String(mode===name));
+      for (const name of ["solo", "chat", "result"]) {
+        el("mode-" + name).setAttribute("aria-pressed", String(mode === name));
+      }
+      const isResult = mode === "result";
+      el("compose-body").hidden = isResult;
+      el("view-result").hidden = !isResult;
+      el("view-history").hidden = isResult;
+      document.querySelector(".side-column").hidden = isResult;
+      document.querySelector(".workspace").classList.toggle("is-result", isResult);
+      if (isResult) {
+        clearTimeout(timer);
+        renderVocabulary();
+        return;
+      }
       for (const label of el("chat-controls").querySelectorAll("label")) label.hidden = mode !== "chat";
       el("send-status").textContent = "";
       el("prompts").replaceChildren(...prompts[mode].map(entry => {
@@ -356,6 +370,7 @@
       }
     }
     function schedule(delay=200) {
+      if (mode === "result") return;
       preview=null; renderPreview(); clearTimeout(timer); queued=false;
       const requestVersion=++version;
       el("corrections").replaceChildren();
@@ -381,7 +396,7 @@
       const r=settings.getBoundingClientRect();
       if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom) settings.close();
     }});
-    for (const next of ["solo", "chat"]) el("mode-" + next).addEventListener("click", () => {
+    for (const next of ["solo", "chat", "result"]) el("mode-" + next).addEventListener("click", () => {
       mode = next;
       writeSaved(storagePrefix + "mode", mode);
       renderMode();
@@ -425,7 +440,7 @@
     });
     document.addEventListener("keydown", event => {
       if (event.key !== "ArrowRight" || event.shiftKey || event.altKey || event.ctrlKey || event.metaKey) return;
-      if (event.isComposing || settings.open || !preview || draftPreview.hidden) return;
+      if (mode === "result" || event.isComposing || settings.open || !preview || draftPreview.hidden) return;
       const active = document.activeElement;
       if (active !== input && ["INPUT", "TEXTAREA", "SELECT"].includes(active?.tagName)) return;
       event.preventDefault();
@@ -440,3 +455,6 @@
   }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init,{once:true}); else init();
 })();
+```[cite: 58]
+
+Upload `app.css` next (and `web_app.py` if you run the Python web server) so I can provide the complete updated code for those files as well.
