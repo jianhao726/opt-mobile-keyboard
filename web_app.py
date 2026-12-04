@@ -19,6 +19,8 @@ STATIC_FILES = {
     "/index.html": ("index.html", "text/html; charset=utf-8"),
     "/app.css": ("app.css", "text/css; charset=utf-8"),
     "/app.js": ("app.js", "text/javascript; charset=utf-8"),
+    "/model_comparison_dashboard.png": ("model_comparison_dashboard.png", "image/png"),
+    "/solo_vs_2person_3models.png": ("solo_vs_2person_3models.png", "image/png"),
 }
 MAX_BODY_BYTES = 128 * 1024
 MAX_TEXT_LENGTH = 2048
@@ -159,8 +161,11 @@ class KeyboardHandler(BaseHTTPRequestHandler):
             self.reply_json(HTTPStatus.NOT_FOUND, {"error": "Page not found."})
             return
         filename, mime_type = asset
+        file_path = ROOT / "web" / filename
+        if not file_path.is_file() and filename.endswith(".png"):
+            file_path = ROOT / filename
         try:
-            body = (ROOT / "web" / filename).read_bytes()
+            body = file_path.read_bytes()
         except FileNotFoundError:
             self.reply_json(HTTPStatus.NOT_FOUND, {"error": "File not found."})
             return
