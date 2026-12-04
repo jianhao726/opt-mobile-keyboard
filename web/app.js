@@ -357,7 +357,7 @@
             else throw new Error("This message is too large to send.");
           }
           const response = await fetch("/api/predict", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(request)});
-          if (!response.headers.get("content-type")?.includes("application/json")) throw new Error("Run python web_app.py and open http://127.0.0.1:8765.");
+          if (!response.headers.get("content-type")?.includes("application/json")) throw new Error("Run python web_app.py and open [http://127.0.0.1:8765](http://127.0.0.1:8765).");
           result = await response.json();
           if (!response.ok) throw new Error(result.error || "Prediction failed.");
         }
@@ -455,6 +455,3 @@
   }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init,{once:true}); else init();
 })();
-```[cite: 58]
-
-Upload `app.css` next (and `web_app.py` if you run the Python web server) so I can provide the complete updated code for those files as well.
