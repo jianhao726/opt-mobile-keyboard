@@ -243,3 +243,9 @@ dialog::backdrop { background: #17251965; }
 .correction button { min-height: 34px; }
 .correction-choice:hover { background: #f2e8c5; }
 .correction-keep { margin-left: auto !important; }
+
+/* Result charts tab */
+.workspace.is-result { grid-template-columns: minmax(0, 1fr); }
+.result-view { display: grid; gap: 20px; margin-top: 22px; }
+.result-card { margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: #fcfdf9; }
+.result-card img { display: block; width: 100%; height: auto; border-radius: 8px; }
